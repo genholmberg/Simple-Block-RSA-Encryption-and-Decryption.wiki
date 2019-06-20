@@ -1,0 +1,5 @@
+As we ran initial tests, we suspected that the encryption time for a message would grow linearly as the size of the message grows.  We also suspected that the same would be true for decryption, as they are very similar processes. For the timings of the modular arithmetic, we had suspected that the time required to do the arithmetic operations would grow exponentially as the size of the public keys grow.  Further testing suggested that this hypothesis was not supported.  
+
+Surprisingly, the size of the exponentiation (public key) resulted in a linear growth of the time required to complete the encryption.
+
+The result could be contributed to the amount of cycles the exponentiation raises. For a linear increase in e, the amount of multiplication rounds needed to complete the cipher text also increased linearly. Without modulus of the numbers, the intermediate values would grow exponentially though. The linear increase may not hold true because the amount of multiplications needed grows as the intermediate value does too.
