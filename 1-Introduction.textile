@@ -5,37 +5,23 @@ For key generation, two unequal prime integers, p and q, are to be selected.
  The integers p and q are then multiplied together to calculate n.  ϕ(n) is then calculated by multiplying (p-1) and (q-1).  An integer, e, is chosen such that the greatest common divisor between ϕ(n) and e is equal to 1, and e must be greater than 1 but less than ϕ(n).  Then integer d must be calculated such that d times e mod ϕ(n) is equal to 1.  The public key is then the set of integers e and n.  The private key is then the set of numbers d and n.
 	Encryption is the process of using a plaintext M raised to the exponent e mod n.  The only restriction for this process is that M cannot exceed the size of n.  The output from this encryption process is called the ciphertext.
 
-Decryption is a very similar process to encryption.  As input, it requires the ciphertext C, which is the output from the encryption process.  The ciphertext C is raised to the exponent d mod n to calculate the original plaintext message M.  Table 1.a, Table 1.b, and Table 1.c illustrate the three main components of the RSA algorithm.
+Decryption is a very similar process to encryption.  As input, it requires the ciphertext C, which is the output from the encryption process.  The ciphertext C is raised to the exponent d mod n to calculate the original plaintext message M. the following illustrates the three main components of the RSA algorithm.
 
-Select p, q                  p and q prime, p≠q
+1. RSA Key Generation [2]
+Select p, q where p and q prime, p≠q
 n = (p)(q)
-
-
 ϕ(n) = (p-1)(q-1)
+Select int e such that gcd(ϕ(n), e)=1; 1<e<ϕ(n)
+Calculate d from de mod ϕ(n)=1
+Public Key equals {e, n}
+Private Key equals {d, n}
 
+2. RSA Encryption [2]
+Choose Plaintext such that M < n
+Calculate Ciphertext from C = (M^e)(mod n)
 
-Select int e
-gcd(ϕ(n), e)=1; 1<e<ϕ(n)
-Calculate d
-de mod ϕ(n)=1
-Public Key
-{e, n}
-Private Key
-{d, n}
-Table 1.a - RSA Key Generation [2]
-
-
-Choose Plaintext
-M < n
-Calculate Ciphertext
-C = M e(mod n)
-Table 1.b - RSA Encryption [2]
-
-
-For Ciphertext
-C
-Calculate Plaintext
-M=C d(mod n)
-Table 1.c - RSA Decryption [2]
+RSA Decryption [2]
+For Ciphertext equals C
+Calculate Plaintext form M = (C^d)(mod n)
 
 Our program aims to illustrate the usage of the RSA algorithm to encrypt and decrypt more complex messages that require multiple steps in each process.  This program has also increased our working knowledge and understanding of the encryption and decryption steps of the RSA algorithm.  These are the ideas that have motivated our work.
